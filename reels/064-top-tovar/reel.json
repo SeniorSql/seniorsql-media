@@ -1,0 +1,22 @@
+{
+    "ready": true,
+    "series": "SQL-задачка",
+    "emoji": "🏆",
+    "hook": "Какой товар **дороже** всех?",
+    "badge": "Для новичков",
+    "question": "Что выведет запрос?",
+    "table": {
+        "name": "goods",
+        "columns": ["name", "price"],
+        "rows": [["Ручка", 40], ["Тетрадь", 90], ["Линейка", 25], ["Пенал", 60]]
+    },
+    "code": "SELECT name\nFROM goods\nORDER BY price DESC\nLIMIT 1;",
+    "options": ["Линейка", "Тетрадь", "Пенал"],
+    "correct": 1,
+    "explain": "ORDER BY price DESC ставит самую большую цену первой. LIMIT 1 оставляет одну строку: Тетрадь, 90.",
+    "check": {
+        "answer": "Тетрадь",
+        "sql": "SELECT name FROM goods ORDER BY price DESC LIMIT 1"
+    },
+    "caption": "Какой товар дороже всех? 🏆\n\nA, B или C — пиши в комментах 👇\n\nDESC — от большего к меньшему, LIMIT 1 — одна строка. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+}
