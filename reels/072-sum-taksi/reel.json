@@ -1,0 +1,22 @@
+{
+    "ready": true,
+    "series": "SQL-задачка",
+    "emoji": "🚕",
+    "hook": "Сколько потратили на **такси**?",
+    "badge": "Для новичков",
+    "question": "Что выведет запрос?",
+    "table": {
+        "name": "expenses",
+        "columns": ["title", "amount"],
+        "rows": [["Такси", 300], ["Кофе", 150], ["Такси", 250]]
+    },
+    "code": "SELECT SUM(amount)\nFROM expenses\nWHERE title = 'Такси';",
+    "options": ["400", "550", "700"],
+    "correct": 1,
+    "explain": "WHERE берёт только строки «Такси», а SUM их складывает: 300 + 250 = 550.",
+    "check": {
+        "answer": "550",
+        "sql": "SELECT SUM(amount)::text FROM expenses WHERE title = 'Такси'"
+    },
+    "caption": "Сколько потратили на такси? 🚕\n\nA, B или C — пиши в комментах 👇\n\nWHERE сначала отбирает строки, потом SUM считает сумму. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+}
