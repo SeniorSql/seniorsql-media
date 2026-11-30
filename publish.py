@@ -153,15 +153,9 @@ if BUFFER and os.environ.get("REEL_SLOT") == "true" and reels_root.exists():
     sent = done(reels_file)
     ready = [r for r in sorted(reels_root.iterdir()) if r.is_dir() and r.name not in sent and (r / "reel.json").exists()
              and json.loads((r / "reel.json").read_text(encoding="utf-8")).get("ready")]
-    # The November static pilot was withdrawn after viewer feedback.
-    ready = [r for r in ready if r.name not in {f"{i:03d}-service-select" for i in range(45, 59)}]
     if not ready:
         print("Reels: очередь пуста")
     else:
-        priority_path = pathlib.Path("reels_priority.json")
-        priority = json.loads(priority_path.read_text(encoding="utf-8")) if priority_path.exists() else []
-        rank = {name: i for i, name in enumerate(priority)}
-        ready.sort(key=lambda r: (rank.get(r.name, len(rank)), r.name))
         try:
             print(f"Reels: опубликовано {ready[0].name} {buffer_reel(ready[0])}")
             mark(reels_file, ready[0].name)
