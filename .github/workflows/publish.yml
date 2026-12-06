@@ -24,6 +24,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Случайная пауза (чтобы время публикации не было одинаковым)
+        if: github.event_name == 'schedule'
+        run: sleep $(( RANDOM % 1800 ))
       - name: Publish next post
         run: python3 publish.py
         env:
