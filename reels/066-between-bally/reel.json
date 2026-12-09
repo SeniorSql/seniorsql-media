@@ -1,22 +1,46 @@
 {
-    "ready": true,
-    "series": "SQL-задачка",
-    "emoji": "📝",
-    "hook": "Чей балл попал в **диапазон**?",
-    "badge": "Для новичков",
-    "question": "Что выведет запрос?",
-    "table": {
-        "name": "grades",
-        "columns": ["name", "score"],
-        "rows": [["Аня", 85], ["Борис", 62], ["Вика", 74], ["Глеб", 95]]
-    },
-    "code": "SELECT name\nFROM grades\nWHERE score BETWEEN 70 AND 90;",
-    "options": ["Борис и Вика", "Аня и Вика", "Аня и Глеб"],
-    "correct": 1,
-    "explain": "BETWEEN включает обе границы: 70 и 90. Подходят Аня (85) и Вика (74).",
-    "check": {
-        "answer": "Аня, Вика",
-        "sql": "SELECT string_agg(name, ', ') FROM grades WHERE score BETWEEN 70 AND 90"
-    },
-    "caption": "Чей балл попал в диапазон? 📝\n\nA, B или C — пиши в комментах 👇\n\nBETWEEN — это «от и до», включая обе границы. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+    "ready":  true,
+    "series":  "SQL-задачка",
+    "emoji":  "📝",
+    "hook":  "Ответ **Борис и Вика**, да? 🤔 Не спеши",
+    "badge":  "Для новичков",
+    "question":  "Что выведет запрос?",
+    "table":  {
+                  "name":  "grades",
+                  "columns":  [
+                                  "name",
+                                  "score"
+                              ],
+                  "rows":  [
+                               [
+                                   "Аня",
+                                   85
+                               ],
+                               [
+                                   "Борис",
+                                   62
+                               ],
+                               [
+                                   "Вика",
+                                   74
+                               ],
+                               [
+                                   "Глеб",
+                                   95
+                               ]
+                           ]
+              },
+    "code":  "SELECT name\nFROM grades\nWHERE score BETWEEN 70 AND 90;",
+    "options":  [
+                    "Борис и Вика",
+                    "Аня и Вика",
+                    "Аня и Глеб"
+                ],
+    "correct":  1,
+    "explain":  "BETWEEN включает обе границы: 70 и 90. Подходят Аня (85) и Вика (74).",
+    "check":  {
+                  "answer":  "Аня, Вика",
+                  "sql":  "SELECT string_agg(name, \u0027, \u0027) FROM grades WHERE score BETWEEN 70 AND 90"
+              },
+    "caption":  "Ответ Борис и Вика, да? 🤔 Не спеши\n\nНапиши в комментариях: A, B или C 👇\n\nBETWEEN — это «от и до», включая обе границы. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
 }
