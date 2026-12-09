@@ -1,22 +1,46 @@
 {
-    "ready": true,
-    "series": "SQL-задачка",
-    "emoji": "🗺️",
-    "hook": "Сколько **разных** городов?",
-    "badge": "Для новичков",
-    "question": "Что выведет запрос?",
-    "table": {
-        "name": "visits",
-        "columns": ["name", "city"],
-        "rows": [["Аня", "Москва"], ["Борис", "Казань"], ["Вика", "Москва"], ["Глеб", "Казань"]]
-    },
-    "code": "SELECT COUNT(DISTINCT city)\nFROM visits;",
-    "options": ["2", "4", "3"],
-    "correct": 0,
-    "explain": "DISTINCT убирает повторы. Городов всего два: Москва и Казань.",
-    "check": {
-        "answer": "2",
-        "sql": "SELECT COUNT(DISTINCT city)::text FROM visits"
-    },
-    "caption": "Сколько разных городов? 🗺️\n\nA, B или C — пиши в комментах 👇\n\nDISTINCT убирает одинаковые значения перед подсчётом. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+    "ready":  true,
+    "series":  "SQL-задачка",
+    "emoji":  "🗺️",
+    "hook":  "Очевидно же **3**? 💀",
+    "badge":  "Для новичков",
+    "question":  "Что выведет запрос?",
+    "table":  {
+                  "name":  "visits",
+                  "columns":  [
+                                  "name",
+                                  "city"
+                              ],
+                  "rows":  [
+                               [
+                                   "Аня",
+                                   "Москва"
+                               ],
+                               [
+                                   "Борис",
+                                   "Казань"
+                               ],
+                               [
+                                   "Вика",
+                                   "Москва"
+                               ],
+                               [
+                                   "Глеб",
+                                   "Казань"
+                               ]
+                           ]
+              },
+    "code":  "SELECT COUNT(DISTINCT city)\nFROM visits;",
+    "options":  [
+                    "2",
+                    "4",
+                    "3"
+                ],
+    "correct":  0,
+    "explain":  "DISTINCT убирает повторы. Городов всего два: Москва и Казань.",
+    "check":  {
+                  "answer":  "2",
+                  "sql":  "SELECT COUNT(DISTINCT city)::text FROM visits"
+              },
+    "caption":  "Очевидно же 3? 💀\n\nНапиши в комментариях: A, B или C 👇\n\nDISTINCT убирает одинаковые значения перед подсчётом. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
 }
