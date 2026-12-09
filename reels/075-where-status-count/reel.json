@@ -1,22 +1,46 @@
 {
-    "ready": true,
-    "series": "SQL-задачка",
-    "emoji": "📦",
-    "hook": "Сколько заказов **оплачено**?",
-    "badge": "Для новичков",
-    "question": "Что выведет запрос?",
-    "table": {
-        "name": "orders",
-        "columns": ["id", "status"],
-        "rows": [[1, "paid"], [2, "new"], [3, "paid"], [4, "paid"]]
-    },
-    "code": "SELECT COUNT(*)\nFROM orders\nWHERE status = 'paid';",
-    "options": ["2", "3", "4"],
-    "correct": 1,
-    "explain": "WHERE оставляет заказы со статусом paid: это 1, 3 и 4. COUNT считает их: три.",
-    "check": {
-        "answer": "3",
-        "sql": "SELECT COUNT(*)::text FROM orders WHERE status = 'paid'"
-    },
-    "caption": "Сколько заказов оплачено? 📦\n\nA, B или C — пиши в комментах 👇\n\nWHERE сначала отбирает строки, потом COUNT их считает. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+    "ready":  true,
+    "series":  "SQL-задачка",
+    "emoji":  "📦",
+    "hook":  "Ответ **4**, да? 🤔 Не спеши",
+    "badge":  "Для новичков",
+    "question":  "Что выведет запрос?",
+    "table":  {
+                  "name":  "orders",
+                  "columns":  [
+                                  "id",
+                                  "status"
+                              ],
+                  "rows":  [
+                               [
+                                   1,
+                                   "paid"
+                               ],
+                               [
+                                   2,
+                                   "new"
+                               ],
+                               [
+                                   3,
+                                   "paid"
+                               ],
+                               [
+                                   4,
+                                   "paid"
+                               ]
+                           ]
+              },
+    "code":  "SELECT COUNT(*)\nFROM orders\nWHERE status = \u0027paid\u0027;",
+    "options":  [
+                    "2",
+                    "3",
+                    "4"
+                ],
+    "correct":  1,
+    "explain":  "WHERE оставляет заказы со статусом paid: это 1, 3 и 4. COUNT считает их: три.",
+    "check":  {
+                  "answer":  "3",
+                  "sql":  "SELECT COUNT(*)::text FROM orders WHERE status = \u0027paid\u0027"
+              },
+    "caption":  "Ответ 4, да? 🤔 Не спеши\n\nНапиши в комментариях: A, B или C 👇\n\nWHERE сначала отбирает строки, потом COUNT их считает. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
 }
