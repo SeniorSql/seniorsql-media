@@ -1,0 +1,22 @@
+{
+    "ready": true,
+    "series": "SQL-задачка",
+    "emoji": "🏙️",
+    "hook": "Сколько **разных** городов?",
+    "badge": "Для новичков",
+    "question": "Что выведет запрос?",
+    "table": {
+        "name": "visits",
+        "columns": ["user_name", "city"],
+        "rows": [["Анна", "Тверь"], ["Олег", "Тверь"], ["Анна", "Казань"], ["Ира", "Тверь"]]
+    },
+    "code": "SELECT COUNT(DISTINCT city)\nFROM visits;",
+    "options": ["4", "2", "3"],
+    "correct": 1,
+    "explain": "DISTINCT убирает повторы. Городов всего два: Тверь и Казань.",
+    "check": {
+        "answer": "2",
+        "sql": "SELECT COUNT(DISTINCT city)::text FROM visits"
+    },
+    "caption": "Сколько разных городов? 🏙️\n\nA, B или C — пиши в комментах 👇\n\nDISTINCT убирает повторы, а COUNT считает оставшиеся. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+}
