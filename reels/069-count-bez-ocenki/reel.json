@@ -1,22 +1,46 @@
 {
-    "ready": true,
-    "series": "SQL-задачка",
-    "emoji": "⭐",
-    "hook": "Сколько **оценок** в таблице?",
-    "badge": "Для новичков",
-    "question": "Что выведет запрос?",
-    "table": {
-        "name": "reviews",
-        "columns": ["name", "stars"],
-        "rows": [["Аня", 5], ["Борис", null], ["Вика", 4], ["Глеб", null]]
-    },
-    "code": "SELECT COUNT(stars)\nFROM reviews;",
-    "options": ["4", "2", "0"],
-    "correct": 1,
-    "explain": "COUNT(столбец) не считает пустые ячейки NULL. Оценки есть только у Ани и Вики.",
-    "check": {
-        "answer": "2",
-        "sql": "SELECT COUNT(stars)::text FROM reviews"
-    },
-    "caption": "Сколько оценок в таблице? ⭐\n\nA, B или C — пиши в комментах 👇\n\nCOUNT(столбец) пропускает пустые ячейки NULL. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
+    "ready":  true,
+    "series":  "SQL-задачка",
+    "emoji":  "⭐",
+    "hook":  "Спорим, ты выберешь **0**? 😏",
+    "badge":  "Для новичков",
+    "question":  "Что выведет запрос?",
+    "table":  {
+                  "name":  "reviews",
+                  "columns":  [
+                                  "name",
+                                  "stars"
+                              ],
+                  "rows":  [
+                               [
+                                   "Аня",
+                                   5
+                               ],
+                               [
+                                   "Борис",
+                                   null
+                               ],
+                               [
+                                   "Вика",
+                                   4
+                               ],
+                               [
+                                   "Глеб",
+                                   null
+                               ]
+                           ]
+              },
+    "code":  "SELECT COUNT(stars)\nFROM reviews;",
+    "options":  [
+                    "4",
+                    "2",
+                    "0"
+                ],
+    "correct":  1,
+    "explain":  "COUNT(столбец) не считает пустые ячейки NULL. Оценки есть только у Ани и Вики.",
+    "check":  {
+                  "answer":  "2",
+                  "sql":  "SELECT COUNT(stars)::text FROM reviews"
+              },
+    "caption":  "Спорим, ты выберешь 0? 😏\n\nНапиши в комментариях: A, B или C 👇\n\nCOUNT(столбец) пропускает пустые ячейки NULL. Сохрани 💾\n\n➕ Подпишись @seniorsql — новая SQL-задача каждый день\n✍️ Тренажёр с автопроверкой — ссылка в профиле\n\n#sql #sqlдляначинающих #sqlзадачи #аналитикданных #айти #программирование #обучение #postgresql"
 }
