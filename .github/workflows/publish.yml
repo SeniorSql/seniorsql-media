@@ -2,8 +2,13 @@ name: publish
 
 on:
   schedule:
-    - cron: "0 9 * * *"    # 12:00 по Москве, каждый день
-    - cron: "0 16 * * *"   # 19:00 по Москве, каждый день
+    # UTC. По Москве два запуска в день, затем пауза до 30 минут.
+    - cron: "17 8 * * 1,4"    # 11:17
+    - cron: "43 9 * * 2,5"    # 12:43
+    - cron: "26 9 * * 0,3,6"  # 12:26
+    - cron: "38 16 * * 1,4"   # 19:38
+    - cron: "19 15 * * 2,5"   # 18:19
+    - cron: "47 16 * * 0,3,6" # 19:47
   workflow_dispatch:
     inputs:
       post:
@@ -34,7 +39,7 @@ jobs:
           IG_USER_ID: "17841466669220590"
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
           IG_PAUSE: "1"   # карусели в Instagram на паузе с 05.11 — переходим на Reels
-          # с 14.11.2026: Reels — 2 в день (12:00 и 19:00 МСК), плюс при ручном запуске
+          # с 14.11.2026: Reels — 2 в день (дневной и вечерний выпуски по МСК), плюс при ручном запуске
           REEL_SLOT: "true"
           TG_TOKEN: ${{ github.event.inputs.telegram != 'false' && secrets.TG_TOKEN || '' }}
           TG_CHAT: "@sqlsenior"
