@@ -42,5 +42,5 @@
     "sql": "SELECT name\nFROM contracts\nWHERE days BETWEEN 18 AND 33\nORDER BY days;",
     "answer": "К-82, К-35"
   },
-  "caption": "От 18 до 33 дней. Кого продлят?\n\nЗамени BETWEEN на > 18 и < 33. Что теперь покажет запрос?\n\nВ Telegram @sqlsenior можно написать свой SELECT и сразу проверить его в тренажёре. Две самостоятельные задачи в день.\n\n#sql #sqlдляначинающих"
+  "caption": "SQL ЗА 5 СЕКУНД · От 18 до 33 дней. Кого продлят?\n\nЗамени BETWEEN на > 18 и < 33. Что теперь покажет запрос?\n\nПодпишись на @seniorsql и попробуй взять 2 из 2 за день.\n\n#sql #sqlдляначинающих"
 }

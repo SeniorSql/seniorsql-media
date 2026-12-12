@@ -41,7 +41,7 @@ def start_text(t):
         parts = [f"<b>{esc(quiz['question'])}</b>", ""]
         for table in t["tables"]:
             parts.extend([f"<code>{esc(table['name'])}</code>", grid(table["columns"], table["rows"])])
-        parts.extend(["Выбери ответ внизу ↓", "Откроется разбор, затем попробуй написать запрос сам.", "", "Две SQL-задачи в день · @sqlsenior"])
+        parts.extend(["Выбери ответ ↓", "В тренажёре увидишь разбор и сможешь проверить свой SQL.", "", "<a href='https://t.me/sqlsenior'>Две SQL-задачи в день</a>"])
         return "\n".join(parts)
     # простая задача для новичков, без номеров шагов и уроков (13.11.2026: «просто бесконечный поток»)
     parts = [f"<b>🧩 Задача · {esc(t['topic'])}</b>", f"{esc(t['title'])}", ""]
