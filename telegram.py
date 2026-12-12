@@ -36,12 +36,19 @@ def grid(columns, rows):
 
 
 def start_text(t):
+    quiz = t.get("challenge")
+    if quiz:
+        parts = [f"<b>{esc(quiz['question'])}</b>", ""]
+        for table in t["tables"]:
+            parts.extend([f"<code>{esc(table['name'])}</code>", grid(table["columns"], table["rows"])])
+        parts.extend(["Выбери ответ внизу ↓", "Откроется разбор, затем попробуй написать запрос сам.", "", "Две SQL-задачи в день · @sqlsenior"])
+        return "\n".join(parts)
     # простая задача для новичков, без номеров шагов и уроков (13.11.2026: «просто бесконечный поток»)
     parts = [f"<b>🧩 Задача · {esc(t['topic'])}</b>", f"{esc(t['title'])}", ""]
     for tb in t["tables"]:
         parts += [f"📋 Таблица <code>{esc(tb['name'])}</code>:", grid(tb["columns"], tb["rows"])]
     parts += [f"✍️ <b>Задание:</b> {md(t['question'])}", ""]
-    parts += ["✅ <b>Должно получиться:</b>", grid(t["expected"]["columns"], t["expected"]["rows"])]
+
     hints = t.get("hints") or ([t["hint"]] if t.get("hint") else [])
     if hints:
         steps = " ".join(f"{i}) {plain(h)}" for i, h in enumerate(hints, 1))
@@ -101,19 +108,25 @@ def send(tg, pin=False):
     if not TOKEN:
         print("TG_TOKEN не задан — Telegram пропущен")
         return
+    choices = []
     text, button = tg.get("text"), tg.get("button")
     if tg.get("task"):
         text, url = task_text(tg["task"])
-        button = {"text": "✍️ Решить в тренажёре", "url": url}
+        button = {"text": "✍️ Написать SQL", "url": url}
+        tasks = json.loads(TASKS.read_text(encoding="utf-8"))["tasks"]
+        task = next(t for t in tasks if t["id"] == tg["task"])
+        if task.get("challenge"):
+            choices = [[{"text": option, "url": f"{TRAINER}?pick={task['id']}-{i}#{task['id']}"}
+                        for i, option in enumerate(task["challenge"]["options"])]]
     if text and tg.get("edit"):
         # "edit": номер сообщения — исправить уже опубликованный пост, а не слать новый
-        extra = {"reply_markup": {"inline_keyboard": [[button]]}} if button else {}
+        extra = {"reply_markup": {"inline_keyboard": choices + [[button]]}} if button else {}
         call("editMessageText", chat_id=CHAT, message_id=tg["edit"], text=text, parse_mode="HTML",
              link_preview_options={"is_disabled": True}, **extra)
         print(f"Telegram: исправлено сообщение {tg['edit']} в {CHAT}")
         return
     if text:
-        extra = {"reply_markup": {"inline_keyboard": [[button]]}} if button else {}
+        extra = {"reply_markup": {"inline_keyboard": choices + [[button]]}} if button else {}
         msg = call("sendMessage", chat_id=CHAT, text=text, parse_mode="HTML", link_preview_options={"is_disabled": True}, **extra)
         if pin:
             if tg.get("unpin_old"):

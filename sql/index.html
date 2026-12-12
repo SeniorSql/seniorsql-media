@@ -98,6 +98,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:26px;line-
   <div class="tabs" id="tabs"></div>
   <div class="chips" id="chips"></div>
 
+  <div class="card hidden" id="feedback" aria-live="polite"></div>
   <div class="card lesson hidden" id="lesson"></div>
 
   <div class="card">
@@ -219,10 +220,26 @@ function showHint(t){
   $("hintBtn").textContent = hintStep === 0 ? "💡 Подсказка" : hintStep < h.length ? `💡 Ещё подсказка (${hintStep + 1} из ${h.length})` : "💡 Подсказок больше нет";
   $("hintBtn").disabled = hintStep >= h.length;
 }
+const pick = new URLSearchParams(location.search).get("pick");
+function showChallenge(t){
+  const box = $("feedback");
+  const quiz = t.challenge;
+  box.classList.add("hidden");
+  if (!quiz || !pick || !quiz.options.some((_, i) => pick === t.id + "-" + i)) return;
+  const index = Number(pick.split("-")[1]);
+  const right = index === quiz.correct;
+  box.innerHTML = `<div class="verdict ${right ? "ok" : "bad"}">
+    <div class="t">${right ? "Верно!" : "Твой выбор — " + esc(quiz.options[index]) + ". Ответ — " + esc(quiz.options[quiz.correct])}</div>
+    <div class="txt">${esc(quiz.why)}</div></div>
+    <button class="b go" id="trySql">Написать свой SELECT ↓</button>`;
+  box.classList.remove("hidden");
+  $("trySql").onclick = () => $("sql").focus();
+}
 function open(i){
   cur = Math.max(0, Math.min(TASKS.length - 1, i));
   const t = TASKS[cur], k = sec(t), list = inSec(k), pos = list.findIndex(x => x.i === cur);
   if(location.hash !== "#" + t.id && location.hash !== "#selftest") history.replaceState(null, "", "#" + t.id);
+  showChallenge(t);
   $("meta").textContent = k === "start" ? `Для начинающих · ${t.topic}` : `Посложнее · задача ${t.id} · ${t.topic}`;
   $("title").textContent = t.title;
   if(t.lesson){
@@ -234,6 +251,10 @@ function open(i){
   $("given").innerHTML = t.tables.map(tb => `<div class="lbl">📋 Таблица <code>${esc(tb.name)}</code></div><div class="tbl" style="margin-bottom:12px">${tableHTML(tb.columns, tb.rows)}</div>`).join("");
   $("expLabel").textContent = "✅ " + (t.expected.label ? "Должно получиться: " + t.expected.label : "Должно получиться");
   $("expected").innerHTML = tableHTML(t.expected.columns, t.expected.rows);
+  if(t.challenge){
+    $("expLabel").textContent = "Самопроверка";
+    $("expected").innerHTML = '<details><summary style="cursor:pointer">Показать ожидаемый результат</summary>' + $("expected").innerHTML + '</details>';
+  }
   $("sql").value = store.get("draft:" + t.id, t.starter || "");
   $("out").innerHTML = "";
   hintStep = 0; showHint(t);
@@ -287,7 +308,9 @@ async function check(){
       const c = compare(t, got, want);
       if(c.ok){ solved[t.id] = true; store.set("solved", solved); renderChips(); }
       html = c.ok
-        ? `<div class="verdict ok"><div class="t">✅ Верно! Задача решена</div><div class="txt">${md(t.explain || "")}</div>`
+        ? `<div class="verdict ok"><div class="t">✅ Верно! Задача решена</div>
+          <p><a style="color:inherit" href="https://t.me/sqlsenior" target="_blank" rel="noopener">Получать две задачи в день в Telegram</a></p>
+          <p><a style="color:inherit" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(location.origin + location.pathname + '#' + t.id)}&amp;text=${encodeURIComponent('Попробуй решить на SQL. ' + t.title)}">Отправить задачу другу без ответа</a></p><div class="txt">${md(t.explain || "")}</div>`
           + (cur < TASKS.length - 1 ? `<button class="b go" id="goNext">Следующая задача →</button>` : `<div class="txt" style="margin-top:8px">🎉 Это была последняя задача. Новые — каждый день в Telegram.</div>`) + `</div>`
         : `<div class="verdict bad"><div class="t">❌ ${esc(c.t)}</div><div class="txt">${esc(c.d)}</div></div>`;
       if(got) html += `<div class="res"><div class="lbl">Твой результат</div><div class="tbl">${tableHTML(got.fields.map(f => f.name), got.rows)}</div></div>`;

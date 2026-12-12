@@ -1,46 +1,46 @@
 {
-    "ready":  true,
-    "series":  "SQL-задачка",
-    "emoji":  "👤",
-    "hook":  "Спорим, ты выберешь **Яна**? 😏",
-    "badge":  "Для новичков",
-    "question":  "Что выведет запрос?",
-    "table":  {
-                  "name":  "users",
-                  "columns":  [
-                                  "name",
-                                  "points"
-                              ],
-                  "rows":  [
-                               [
-                                   "Яна",
-                                   75
-                               ],
-                               [
-                                   "Оля",
-                                   30
-                               ],
-                               [
-                                   "Ира",
-                                   85
-                               ],
-                               [
-                                   "Нина",
-                                   null
-                               ]
-                           ]
-              },
-    "code":  "SELECT name\nFROM users\nWHERE points IS NULL;",
-    "options":  [
-                    "Яна",
-                    "Нина",
-                    "Ира"
-                ],
-    "correct":  1,
-    "explain":  "IS NULL находит строку без значения в столбце points. Это «Нина».",
-    "check":  {
-                  "sql":  "SELECT name\nFROM users\nWHERE points IS NULL;",
-                  "answer":  "Нина"
-              },
-    "caption":  "Спорим, ты выберешь Яна? 😏\n\nНапиши в комментариях: A, B или C 👇\n\n#sql #sqlдляначинающих #аналитикданных"
+  "ready": true,
+  "series": "SQL-задачка",
+  "emoji": "👤",
+  "hook": "У кого ещё нет баллов?",
+  "badge": "Для новичков",
+  "question": "Что выведет запрос?",
+  "table": {
+    "name": "users",
+    "columns": [
+      "name",
+      "points"
+    ],
+    "rows": [
+      [
+        "Яна",
+        75
+      ],
+      [
+        "Оля",
+        30
+      ],
+      [
+        "Ира",
+        85
+      ],
+      [
+        "Нина",
+        null
+      ]
+    ]
+  },
+  "code": "SELECT name\nFROM users\nWHERE points IS NULL;",
+  "options": [
+    "Яна",
+    "Нина",
+    "Ира"
+  ],
+  "correct": 1,
+  "explain": "IS NULL находит строку без значения в столбце points. Это «Нина».",
+  "check": {
+    "sql": "SELECT name\nFROM users\nWHERE points IS NULL;",
+    "answer": "Нина"
+  },
+  "caption": "У кого ещё нет баллов?\n\nЗамени IS NULL на = 0. Что теперь покажет запрос?\n\nВ Telegram @sqlsenior можно написать свой SELECT и сразу проверить его в тренажёре. Две самостоятельные задачи в день.\n\n#sql #sqlдляначинающих"
 }

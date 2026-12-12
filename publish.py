@@ -153,6 +153,9 @@ if BUFFER and os.environ.get("REEL_SLOT") == "true" and reels_root.exists():
     sent = done(reels_file)
     ready = [r for r in sorted(reels_root.iterdir()) if r.is_dir() and r.name not in sent and (r / "reel.json").exists()
              and json.loads((r / "reel.json").read_text(encoding="utf-8")).get("ready")]
+    music = json.loads(pathlib.Path("reels_music.json").read_text(encoding="utf-8"))
+    licensed = {track["reel"] for track in music if track.get("license") == "CC0"}
+    ready = [r for r in ready if r.name in licensed]
     if not ready:
         print("Reels: очередь пуста")
     else:

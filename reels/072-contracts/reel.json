@@ -1,46 +1,46 @@
 {
-    "ready":  true,
-    "series":  "SQL-задачка",
-    "emoji":  "📄",
-    "hook":  "Очевидно же **К-57, К-35**? 💀",
-    "badge":  "Для новичков",
-    "question":  "Что выведет запрос?",
-    "table":  {
-                  "name":  "contracts",
-                  "columns":  [
-                                  "name",
-                                  "days"
-                              ],
-                  "rows":  [
-                               [
-                                   "К-57",
-                                   33
-                               ],
-                               [
-                                   "К-24",
-                                   6
-                               ],
-                               [
-                                   "К-11",
-                                   42
-                               ],
-                               [
-                                   "К-35",
-                                   21
-                               ]
-                           ]
-              },
-    "code":  "SELECT name\nFROM contracts\nWHERE days IN (6, 42)\nORDER BY days;",
-    "options":  [
-                    "К-57, К-35",
-                    "К-24, К-11",
-                    "К-11"
-                ],
-    "correct":  1,
-    "explain":  "IN оставляет только точные совпадения с 6 или 42.",
-    "check":  {
-                  "sql":  "SELECT name\nFROM contracts\nWHERE days IN (6, 42)\nORDER BY days;",
-                  "answer":  "К-24, К-11"
-              },
-    "caption":  "Очевидно же К-57, К-35? 💀\n\nНапиши в комментариях: A, B или C 👇\n\n#sql #sqlдляначинающих #аналитикданных"
+  "ready": true,
+  "series": "SQL-задачка",
+  "emoji": "📄",
+  "hook": "6 или 42 дня. Какие договоры?",
+  "badge": "Для новичков",
+  "question": "Что выведет запрос?",
+  "table": {
+    "name": "contracts",
+    "columns": [
+      "name",
+      "days"
+    ],
+    "rows": [
+      [
+        "К-57",
+        33
+      ],
+      [
+        "К-24",
+        6
+      ],
+      [
+        "К-11",
+        42
+      ],
+      [
+        "К-35",
+        21
+      ]
+    ]
+  },
+  "code": "SELECT name\nFROM contracts\nWHERE days IN (6, 42)\nORDER BY days;",
+  "options": [
+    "К-57, К-35",
+    "К-24, К-11",
+    "К-11"
+  ],
+  "correct": 1,
+  "explain": "IN оставляет только точные совпадения с 6 или 42.",
+  "check": {
+    "sql": "SELECT name\nFROM contracts\nWHERE days IN (6, 42)\nORDER BY days;",
+    "answer": "К-24, К-11"
+  },
+  "caption": "6 или 42 дня. Какие договоры?\n\nВозьми BETWEEN 6 AND 42. Что теперь покажет запрос?\n\nВ Telegram @sqlsenior можно написать свой SELECT и сразу проверить его в тренажёре. Две самостоятельные задачи в день.\n\n#sql #sqlдляначинающих"
 }
