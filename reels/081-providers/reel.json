@@ -42,5 +42,5 @@
                   "sql":  "SELECT name\nFROM providers\nWHERE jobs BETWEEN 4 AND 12\nORDER BY jobs;",
                   "answer":  "Мир, Вега"
               },
-    "caption":  "Очевидно же Заря, Орион? 💀\n\nНапиши в комментариях: A, B или C 👇\n\n#sql #sqlдляначинающих #аналитикданных"
+    "caption":  "У двух поставщиков ровно 4 и 12 заказов. Кого из них пропустит фильтр BETWEEN?\n\nВыбери A, B или C до разбора. Замени BETWEEN на jobs > 4 AND jobs < 12. Сколько строк останется?\n\nПодпишись на @seniorsql — здесь можно тренировать SQL с нуля.\n\n#sql #sqlдляначинающих #аналитикаданных"
 }

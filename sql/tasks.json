@@ -3763,6 +3763,16 @@
     },
     {
       "id": "s29",
+      "challenge": {
+        "question": "Что получится для Олега?\nSELECT first_name || ' ' || last_name FROM users WHERE first_name = 'Олег';",
+        "options": [
+          "ОлегПетров",
+          "Олег Петров",
+          "Петров Олег"
+        ],
+        "correct": 1,
+        "why": "Между именем и фамилией стоит строка с одним пробелом."
+      },
       "section": "start",
       "topic": "Склейка текста",
       "level": 0,
@@ -3821,6 +3831,16 @@
     },
     {
       "id": "s77",
+      "challenge": {
+        "question": "У Веры 0 баллов. Сколько человек на бесплатном тарифе покажет запрос?\nSELECT COUNT(*) FROM users WHERE plan = 'free';",
+        "options": [
+          "1",
+          "4",
+          "2"
+        ],
+        "correct": 2,
+        "why": "COUNT(*) учитывает и Иру, и Веру. Фильтр проверяет тариф, а не баллы."
+      },
       "section": "start",
       "topic": "GROUP BY",
       "level": 1,
@@ -3881,6 +3901,16 @@
     },
     {
       "id": "s78",
+      "challenge": {
+        "question": "Какой платёж окажется первым?\nSELECT amount FROM payments WHERE amount < 500 ORDER BY amount LIMIT 1;",
+        "options": [
+          "250",
+          "350",
+          "600"
+        ],
+        "correct": 0,
+        "why": "Проходят 350 и 250. Сортировка по возрастанию ставит 250 первым."
+      },
       "section": "start",
       "topic": "WHERE",
       "level": 1,
@@ -3938,6 +3968,16 @@
     },
     {
       "id": "s30",
+      "challenge": {
+        "question": "Какая метка будет у кружки?\nSELECT CASE WHEN price >= 500 THEN 'дорогой' ELSE 'дешёвый' END FROM products WHERE title = 'Кружка';",
+        "options": [
+          "дорогой",
+          "дешёвый",
+          "NULL"
+        ],
+        "correct": 1,
+        "why": "Кружка стоит 350. Условие не выполнено, поэтому срабатывает ELSE."
+      },
       "section": "start",
       "topic": "CASE",
       "level": 0,
@@ -4000,6 +4040,16 @@
     },
     {
       "id": "s79",
+      "challenge": {
+        "question": "Сколько мест в самом вместительном слоте?\nSELECT MAX(seats) FROM slots;",
+        "options": [
+          "7",
+          "2",
+          "4"
+        ],
+        "correct": 2,
+        "why": "MAX берёт одно наибольшее значение. Семь мест получилось бы при сложении."
+      },
       "section": "start",
       "topic": "MAX",
       "level": 1,
@@ -4054,6 +4104,16 @@
     },
     {
       "id": "s31",
+      "challenge": {
+        "question": "Кто заказал кружку?\nSELECT customers.name FROM customers JOIN orders ON customers.id = orders.customer_id WHERE item = 'Кружка';",
+        "options": [
+          "Борис",
+          "Вика",
+          "Аня"
+        ],
+        "correct": 1,
+        "why": "У заказа номер 2 значение customer_id равно 3. В таблице клиентов это Вика."
+      },
       "section": "start",
       "topic": "JOIN",
       "level": 0,
@@ -4140,6 +4200,16 @@
     },
     {
       "id": "s80",
+      "challenge": {
+        "question": "Какой тариф на одного окажется первым?\nSELECT name FROM plans WHERE seats = 1 ORDER BY fee LIMIT 1;",
+        "options": [
+          "Проба",
+          "Старт",
+          "Команда"
+        ],
+        "correct": 0,
+        "why": "Проба стоит 0, Старт стоит 300. Нулевая цена участвует в сортировке."
+      },
       "section": "start",
       "topic": "WHERE",
       "level": 1,
@@ -4200,6 +4270,16 @@
     },
     {
       "id": "s81",
+      "challenge": {
+        "question": "Четыре услуги. Сколько разных цен?\nSELECT COUNT(DISTINCT price) FROM services;",
+        "options": [
+          "2",
+          "4",
+          "3"
+        ],
+        "correct": 2,
+        "why": "400 встречается дважды. DISTINCT оставит 400, 800 и 1200."
+      },
       "section": "start",
       "topic": "DISTINCT",
       "level": 1,
