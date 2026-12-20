@@ -4340,6 +4340,16 @@
     },
     {
       "id": "s32",
+      "challenge": {
+        "question": "У кого нет ни одного заказа?\nSELECT name FROM customers LEFT JOIN orders ON id = customer_id WHERE item IS NULL;",
+        "options": [
+          "Аня",
+          "Борис",
+          "Вика"
+        ],
+        "correct": 1,
+        "why": "У Бориса id = 2. В orders такого customer_id нет. LEFT JOIN сохраняет его строку, а в поле item здесь будет NULL."
+      },
       "section": "start",
       "topic": "LEFT JOIN",
       "level": 0,
@@ -4418,6 +4428,16 @@
     },
     {
       "id": "s82",
+      "challenge": {
+        "question": "Два поставщика получили пятёрки. Кто из них работает в Туле?\nSELECT name FROM providers WHERE city = 'Тула' AND rating = 5;",
+        "options": [
+          "Сфера",
+          "Маяк",
+          "Вектор"
+        ],
+        "correct": 2,
+        "why": "У Сферы тоже 5, но город другой. Маяк из Тулы, но у него 4. Оба условия выполняет только Вектор."
+      },
       "section": "start",
       "topic": "MAX",
       "level": 1,
@@ -4472,6 +4492,16 @@
     },
     {
       "id": "s83",
+      "challenge": {
+        "question": "Бухгалтер включил в сумму черновик. Какой итог будет только по активным договорам?\nSELECT SUM(fee) FROM contracts WHERE status = 'active';",
+        "options": [
+          "1600",
+          "2000",
+          "2500"
+        ],
+        "correct": 0,
+        "why": "У договоров 104 и 108 статус active. Складываем 700 и 900. Черновик на 400 в сумму не входит."
+      },
       "section": "start",
       "topic": "GROUP BY",
       "level": 1,
@@ -4536,6 +4566,16 @@
     },
     {
       "id": "s33",
+      "challenge": {
+        "question": "Первое место уже занято. Кто получит серебро?\nSELECT name FROM scores ORDER BY points DESC LIMIT 1 OFFSET 1;",
+        "options": [
+          "Борис",
+          "Глеб",
+          "Аня"
+        ],
+        "correct": 1,
+        "why": "DESC ставит 95 баллов на первое место. OFFSET 1 пропускает эту строку. Следом идут 88 баллов Глеба."
+      },
       "section": "start",
       "topic": "ORDER BY + LIMIT",
       "level": 0,
@@ -4591,6 +4631,16 @@
     },
     {
       "id": "s84",
+      "challenge": {
+        "question": "В отчёте шесть часов работы. Сколько из них ушло на закрытые заявки?\nSELECT SUM(hours) FROM tickets WHERE status = 'done';",
+        "options": [
+          "2",
+          "6",
+          "4"
+        ],
+        "correct": 2,
+        "why": "Закрыты заявки 15 и 18. На них ушло 3 + 1 часа. Два часа по открытой заявке не входят в сумму."
+      },
       "section": "start",
       "topic": "SUM",
       "level": 1,
@@ -4645,6 +4695,16 @@
     },
     {
       "id": "s34",
+      "challenge": {
+        "question": "Курьер едет в каждый город один раз. Сколько городов в маршруте?\nSELECT COUNT(DISTINCT city) FROM clients;",
+        "options": [
+          "3",
+          "4",
+          "2"
+        ],
+        "correct": 0,
+        "why": "Москва встречается дважды. DISTINCT оставляет её один раз, а ещё есть Казань и Сочи."
+      },
       "section": "start",
       "topic": "DISTINCT",
       "level": 0,
@@ -4701,6 +4761,16 @@
     },
     {
       "id": "s85",
+      "challenge": {
+        "question": "Кто лидирует среди пользователей бесплатного тарифа?\nSELECT name FROM users WHERE plan = 'free' ORDER BY points DESC LIMIT 1;",
+        "options": [
+          "Лев",
+          "Ира",
+          "Вера"
+        ],
+        "correct": 1,
+        "why": "У Льва больше баллов, но тариф pro. На free у Иры 20 баллов, а у Веры 0."
+      },
       "section": "start",
       "topic": "LIMIT",
       "level": 1,
@@ -4757,6 +4827,16 @@
     },
     {
       "id": "s86",
+      "challenge": {
+        "question": "В кассе четыре платежа. Сколько разных способов оплаты использовали?\nSELECT COUNT(DISTINCT method) FROM payments;",
+        "options": [
+          "4",
+          "3",
+          "2"
+        ],
+        "correct": 2,
+        "why": "Три оплаты картой дают один способ card. Наличные добавляют второй способ cash."
+      },
       "section": "start",
       "topic": "DISTINCT",
       "level": 1,
