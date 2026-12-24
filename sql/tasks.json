@@ -4894,6 +4894,16 @@
     },
     {
       "id": "s36",
+      "challenge": {
+        "question": "Кому откроется сервис?\nSELECT name\nFROM users\nWHERE status = 'active'\nORDER BY name;",
+        "options": [
+          "Все трое",
+          "Вера, Лена",
+          "Только Вера"
+        ],
+        "correct": 1,
+        "why": "У Павла статус blocked. Вера и Лена проходят фильтр active."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -4941,6 +4951,16 @@
     },
     {
       "id": "s87",
+      "challenge": {
+        "question": "Сколько слотов покажет отчёт за пятницу?\nSELECT day, COUNT(*) AS slot_count FROM slots GROUP BY day;",
+        "options": [
+          "2",
+          "4",
+          "6"
+        ],
+        "correct": 0,
+        "why": "В пятницу два слота, с номерами 24 и 25. Шесть — это количество мест."
+      },
       "section": "start",
       "topic": "GROUP BY",
       "level": 1,
@@ -5005,6 +5025,16 @@
     },
     {
       "id": "s38",
+      "challenge": {
+        "question": "Бюджет строго меньше 500 ₽. Сколько услуг попадёт в список?\nSELECT name, price\nFROM services\nWHERE price < 500\nORDER BY price;",
+        "options": [
+          "3",
+          "2",
+          "1"
+        ],
+        "correct": 2,
+        "why": "Подходит только Хранилище за 350 ₽. Поддержка за 500 ₽ ровно на границе, а знак < её исключает."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -5051,6 +5081,16 @@
     },
     {
       "id": "s88",
+      "challenge": {
+        "question": "Во сколько обойдётся одно место на тарифе «Бизнес»?\nSELECT fee / seats AS per_seat FROM plans WHERE name = 'Бизнес';",
+        "options": [
+          "1500 ₽",
+          "150 ₽",
+          "10 ₽"
+        ],
+        "correct": 1,
+        "why": "Делим 1500 ₽ за тариф на 10 мест. Каждое стоит 150 ₽."
+      },
       "section": "start",
       "topic": "Вычисления",
       "level": 1,
@@ -5105,6 +5145,16 @@
     },
     {
       "id": "s89",
+      "challenge": {
+        "question": "Клиент заказал монтаж. Какой срок покажет запрос?\nSELECT days FROM services WHERE name = 'Монтаж';",
+        "options": [
+          "1 день",
+          "2 дня",
+          "3 дня"
+        ],
+        "correct": 2,
+        "why": "В строке «Монтаж» цена 1200 ₽, а в столбце days стоит 3."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -5159,6 +5209,16 @@
     },
     {
       "id": "s40",
+      "challenge": {
+        "question": "Какой договор исчезнет из списка действующих?\nSELECT id\nFROM contracts\nWHERE status = 'active'\nORDER BY id;",
+        "options": [
+          "152",
+          "151",
+          "153"
+        ],
+        "correct": 0,
+        "why": "Договор 152 закрыт. У 151 и 153 статус active, поэтому они останутся."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -5206,6 +5266,16 @@
     },
     {
       "id": "s90",
+      "challenge": {
+        "question": "В каком городе запрос насчитает двух поставщиков?\nSELECT city, COUNT(*) AS suppliers FROM providers GROUP BY city;",
+        "options": [
+          "Омск",
+          "Тула",
+          "Пермь"
+        ],
+        "correct": 1,
+        "why": "В Туле работают «Маяк» и «Вектор». GROUP BY объединяет их по городу, а COUNT(*) считает обе строки."
+      },
       "section": "start",
       "topic": "GROUP BY",
       "level": 1,
@@ -5270,6 +5340,16 @@
     },
     {
       "id": "s42",
+      "challenge": {
+        "question": "Кто окажется первым в списке московских поставщиков?\nSELECT name\nFROM providers\nWHERE city = 'Москва'\nORDER BY name;",
+        "options": [
+          "Спектр",
+          "Орбита",
+          "Вектор"
+        ],
+        "correct": 2,
+        "why": "«Орбита» из Тулы. Среди московских поставщиков «Вектор» идёт по алфавиту раньше «Спектра»."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
