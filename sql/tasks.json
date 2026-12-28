@@ -5397,6 +5397,16 @@
     },
     {
       "id": "s91",
+      "challenge": {
+        "question": "Какой наибольший номер среди активных договоров?\nSELECT MAX(id) AS last_id FROM contracts WHERE status = 'active';",
+        "options": [
+          "104",
+          "108",
+          "101"
+        ],
+        "correct": 1,
+        "why": "Активны 104 и 108. MAX выбирает больший номер."
+      },
       "section": "start",
       "topic": "MAX",
       "level": 1,
@@ -5451,6 +5461,16 @@
     },
     {
       "id": "s92",
+      "challenge": {
+        "question": "Какую заявку закрыли ровно за час?\nSELECT id FROM tickets WHERE status = 'done' AND hours = 1;",
+        "options": [
+          "18",
+          "15",
+          "11"
+        ],
+        "correct": 0,
+        "why": "У 18 статус done и один час. Заявку 15 закрыли за три часа."
+      },
       "section": "start",
       "topic": "AND",
       "level": 1,
@@ -5505,6 +5525,16 @@
     },
     {
       "id": "s44",
+      "challenge": {
+        "question": "У кого нет телефона? В каком порядке появятся имена?\nSELECT name\nFROM users\nWHERE phone IS NULL\nORDER BY name;",
+        "options": [
+          "Павел, Лена",
+          "Вера",
+          "Лена, Павел"
+        ],
+        "correct": 2,
+        "why": "У Лены и Павла телефон не указан. ORDER BY ставит Лену первой."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -5552,6 +5582,16 @@
     },
     {
       "id": "s93",
+      "challenge": {
+        "question": "На каком тарифе пользователь с нулём баллов?\nSELECT name, plan FROM users WHERE points = 0;",
+        "options": [
+          "pro",
+          "free",
+          "На обоих"
+        ],
+        "correct": 1,
+        "why": "Ноль баллов только у Веры, её тариф free."
+      },
       "section": "start",
       "topic": "WHERE",
       "level": 1,
@@ -5608,6 +5648,16 @@
     },
     {
       "id": "s46",
+      "challenge": {
+        "question": "Какая цена окажется во второй строке?\nSELECT name, price\nFROM services\nORDER BY price DESC\nLIMIT 2;",
+        "options": [
+          "500",
+          "350",
+          "700"
+        ],
+        "correct": 0,
+        "why": "Цены идут по убыванию. После 700 идёт 500, а 350 уже за пределами LIMIT 2."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -5658,6 +5708,16 @@
     },
     {
       "id": "s94",
+      "challenge": {
+        "question": "Какую сумму списали с карт?\nSELECT SUM(amount) AS card_total FROM payments WHERE method = 'card';",
+        "options": [
+          "2000",
+          "850",
+          "1650"
+        ],
+        "correct": 2,
+        "why": "Наличные 350 исключаем. По карте прошло 600 + 250 + 800."
+      },
       "section": "start",
       "topic": "SUM",
       "level": 1,
@@ -5712,6 +5772,16 @@
     },
     {
       "id": "s95",
+      "challenge": {
+        "question": "Какие номера слотов вернёт запрос?\nSELECT id FROM slots WHERE seats BETWEEN 1 AND 2 ORDER BY id;",
+        "options": [
+          "22, 24",
+          "24, 25",
+          "22"
+        ],
+        "correct": 0,
+        "why": "BETWEEN включает и одно, и два места. ORDER BY располагает номера по возрастанию."
+      },
       "section": "start",
       "topic": "BETWEEN",
       "level": 1,
@@ -5769,6 +5839,16 @@
     },
     {
       "id": "s48",
+      "challenge": {
+        "question": "Какой номер договора будет первым?\nSELECT id, amount\nFROM contracts\nWHERE amount >= 500\nORDER BY id;",
+        "options": [
+          "151",
+          "152",
+          "153"
+        ],
+        "correct": 1,
+        "why": "350 меньше порога. Из оставшихся номеров 152 идёт раньше 153."
+      },
       "section": "start",
       "topic": "SELECT",
       "level": 1,
@@ -5816,6 +5896,768 @@
       "solution": "SELECT id, amount\nFROM contracts\nWHERE amount >= 500\nORDER BY id;",
       "hint": "Оператор >= включает границу. Поэтому контракт на 500 тоже подходит.",
       "explain": "Оператор >= включает границу. Поэтому контракт на 500 тоже подходит."
+    },
+    {
+      "id": "s96",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "За какую услугу не спишут деньги?",
+      "tables": [
+        {
+          "name": "services",
+          "columns": [
+            "name",
+            "price"
+          ],
+          "rows": [
+            [
+              "Связь",
+              450
+            ],
+            [
+              "Диск",
+              0
+            ],
+            [
+              "Почта",
+              90
+            ]
+          ]
+        }
+      ],
+      "question": "Выведи название услуги с нулевой ценой.",
+      "expected": {
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Диск"
+          ]
+        ]
+      },
+      "solution": "SELECT name FROM services\nWHERE price = 0;",
+      "hint": "Сравни price с нулём через =.",
+      "explain": "Только у услуги «Диск» цена равна нулю.",
+      "challenge": {
+        "question": "За какую услугу не спишут деньги?\nSELECT name FROM services\nWHERE price = 0;",
+        "options": [
+          "Почта",
+          "Диск",
+          "Связь"
+        ],
+        "correct": 1,
+        "why": "Только у услуги «Диск» цена равна нулю."
+      }
+    },
+    {
+      "id": "s97",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Какие договоры истекут за ближайшую неделю, включая седьмой день?",
+      "tables": [
+        {
+          "name": "contracts",
+          "columns": [
+            "id",
+            "days"
+          ],
+          "rows": [
+            [
+              61,
+              8
+            ],
+            [
+              62,
+              7
+            ],
+            [
+              63,
+              3
+            ]
+          ]
+        }
+      ],
+      "question": "Выведи по возрастанию номера договоров, которым осталось от 1 до 7 дней.",
+      "expected": {
+        "columns": [
+          "id"
+        ],
+        "rows": [
+          [
+            62
+          ],
+          [
+            63
+          ]
+        ]
+      },
+      "solution": "SELECT id FROM contracts\nWHERE days BETWEEN 1 AND 7\nORDER BY id;",
+      "hint": "Используй BETWEEN и отсортируй id.",
+      "explain": "BETWEEN включает обе границы. У договора 62 осталось ровно семь дней.",
+      "challenge": {
+        "question": "Какие договоры истекут за ближайшую неделю, включая седьмой день?\nSELECT id FROM contracts\nWHERE days BETWEEN 1 AND 7\nORDER BY id;",
+        "options": [
+          "63",
+          "61, 62",
+          "62, 63"
+        ],
+        "correct": 2,
+        "why": "BETWEEN включает обе границы. У договора 62 осталось ровно семь дней."
+      }
+    },
+    {
+      "id": "s98",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Сколько человек получат приз за 90 и более баллов?",
+      "tables": [
+        {
+          "name": "users",
+          "columns": [
+            "name",
+            "points"
+          ],
+          "rows": [
+            [
+              "Лев",
+              80
+            ],
+            [
+              "Яна",
+              90
+            ],
+            [
+              "Марк",
+              90
+            ]
+          ]
+        }
+      ],
+      "question": "Посчитай пользователей с 90 баллами и выше. Назови столбец winners.",
+      "expected": {
+        "columns": [
+          "winners"
+        ],
+        "rows": [
+          [
+            2
+          ]
+        ]
+      },
+      "solution": "SELECT COUNT(*) AS winners\nFROM users WHERE points >= 90;",
+      "hint": "Сначала отфильтруй строки через WHERE.",
+      "explain": "Яна и Марк набрали по 90. COUNT(*) учитывает каждого.",
+      "challenge": {
+        "question": "Сколько человек получат приз за 90 и более баллов?\nSELECT COUNT(*) AS winners\nFROM users WHERE points >= 90;",
+        "options": [
+          "2",
+          "0",
+          "1"
+        ],
+        "correct": 0,
+        "why": "Яна и Марк набрали по 90. COUNT(*) учитывает каждого."
+      }
+    },
+    {
+      "id": "s99",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Кто работает за пределами Тулы?",
+      "tables": [
+        {
+          "name": "providers",
+          "columns": [
+            "name",
+            "city"
+          ],
+          "rows": [
+            [
+              "Луч",
+              "Тула"
+            ],
+            [
+              "Кит",
+              "Омск"
+            ],
+            [
+              "Мир",
+              "Тула"
+            ]
+          ]
+        }
+      ],
+      "question": "Покажи имя поставщика из другого города, кроме Тулы.",
+      "expected": {
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Кит"
+          ]
+        ]
+      },
+      "solution": "SELECT name FROM providers\nWHERE city <> 'Тула';",
+      "hint": "Используй оператор неравенства <>.",
+      "explain": "Знак <> исключает Тулу. Остаётся «Кит» из Омска.",
+      "challenge": {
+        "question": "Кто работает за пределами Тулы?\nSELECT name FROM providers\nWHERE city <> 'Тула';",
+        "options": [
+          "Мир",
+          "Кит",
+          "Луч"
+        ],
+        "correct": 1,
+        "why": "Знак <> исключает Тулу. Остаётся «Кит» из Омска."
+      }
+    },
+    {
+      "id": "s100",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Какой статус стоит первым по номеру?",
+      "tables": [
+        {
+          "name": "statuses",
+          "columns": [
+            "id",
+            "label"
+          ],
+          "rows": [
+            [
+              2,
+              "Оплачен"
+            ],
+            [
+              1,
+              "Создан"
+            ],
+            [
+              3,
+              "Закрыт"
+            ]
+          ]
+        }
+      ],
+      "question": "Верни название статуса с наименьшим id.",
+      "expected": {
+        "columns": [
+          "label"
+        ],
+        "rows": [
+          [
+            "Создан"
+          ]
+        ]
+      },
+      "solution": "SELECT label FROM statuses\nORDER BY id LIMIT 1;",
+      "hint": "Отсортируй по id и возьми одну строку.",
+      "explain": "После сортировки первым идёт id 1, хотя в исходной таблице он во второй строке.",
+      "challenge": {
+        "question": "Какой статус стоит первым по номеру?\nSELECT label FROM statuses\nORDER BY id LIMIT 1;",
+        "options": [
+          "Создан",
+          "Оплачен",
+          "Закрыт"
+        ],
+        "correct": 0,
+        "why": "После сортировки первым идёт id 1, хотя в исходной таблице он во второй строке."
+      }
+    },
+    {
+      "id": "s101",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Сколько стоит самая дешёвая услуга дороже 150 ₽?",
+      "tables": [
+        {
+          "name": "services",
+          "columns": [
+            "name",
+            "price"
+          ],
+          "rows": [
+            [
+              "Аудит",
+              900
+            ],
+            [
+              "Чат",
+              150
+            ],
+            [
+              "Архив",
+              300
+            ]
+          ]
+        }
+      ],
+      "question": "Найди минимальную цену строго выше 150. Назови столбец fee.",
+      "expected": {
+        "columns": [
+          "fee"
+        ],
+        "rows": [
+          [
+            300
+          ]
+        ]
+      },
+      "solution": "SELECT MIN(price) AS fee\nFROM services WHERE price > 150;",
+      "hint": "Примени MIN после фильтрации.",
+      "explain": "Чат за 150 ₽ исключён. Из 300 и 900 выбираем меньшее.",
+      "challenge": {
+        "question": "Сколько стоит самая дешёвая услуга дороже 150 ₽?\nSELECT MIN(price) AS fee\nFROM services WHERE price > 150;",
+        "options": [
+          "150",
+          "900",
+          "300"
+        ],
+        "correct": 2,
+        "why": "Чат за 150 ₽ исключён. Из 300 и 900 выбираем меньшее."
+      }
+    },
+    {
+      "id": "s102",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "По какому договору ещё нет данных об оплате?",
+      "tables": [
+        {
+          "name": "contracts",
+          "columns": [
+            "id",
+            "paid"
+          ],
+          "rows": [
+            [
+              71,
+              0
+            ],
+            [
+              72,
+              null
+            ],
+            [
+              73,
+              500
+            ]
+          ]
+        }
+      ],
+      "question": "Покажи id договора, где сумма оплаты не указана.",
+      "expected": {
+        "columns": [
+          "id"
+        ],
+        "rows": [
+          [
+            72
+          ]
+        ]
+      },
+      "solution": "SELECT id FROM contracts\nWHERE paid IS NULL;",
+      "hint": "Для пропусков используй IS NULL.",
+      "explain": "Ноль у 71 — известная сумма. У 72 сумма отсутствует.",
+      "challenge": {
+        "question": "По какому договору ещё нет данных об оплате?\nSELECT id FROM contracts\nWHERE paid IS NULL;",
+        "options": [
+          "71",
+          "72",
+          "73"
+        ],
+        "correct": 1,
+        "why": "Ноль у 71 — известная сумма. У 72 сумма отсутствует."
+      }
+    },
+    {
+      "id": "s103",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Сколько разных тарифов выбрали трое пользователей?",
+      "tables": [
+        {
+          "name": "users",
+          "columns": [
+            "name",
+            "plan"
+          ],
+          "rows": [
+            [
+              "Ира",
+              "pro"
+            ],
+            [
+              "Олег",
+              "free"
+            ],
+            [
+              "Лена",
+              "pro"
+            ]
+          ]
+        }
+      ],
+      "question": "Посчитай уникальные тарифы в столбце plan. Назови результат plans.",
+      "expected": {
+        "columns": [
+          "plans"
+        ],
+        "rows": [
+          [
+            2
+          ]
+        ]
+      },
+      "solution": "SELECT COUNT(DISTINCT plan) AS plans\nFROM users;",
+      "hint": "Используй DISTINCT внутри COUNT.",
+      "explain": "У Иры и Лены один тариф pro. Вместе с free получаем два тарифа.",
+      "challenge": {
+        "question": "Сколько разных тарифов выбрали трое пользователей?\nSELECT COUNT(DISTINCT plan) AS plans\nFROM users;",
+        "options": [
+          "3",
+          "1",
+          "2"
+        ],
+        "correct": 2,
+        "why": "У Иры и Лены один тариф pro. Вместе с free получаем два тарифа."
+      }
+    },
+    {
+      "id": "s104",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Кто попадёт на первое место рейтинга?",
+      "tables": [
+        {
+          "name": "providers",
+          "columns": [
+            "name",
+            "score"
+          ],
+          "rows": [
+            [
+              "Ока",
+              4
+            ],
+            [
+              "Дон",
+              5
+            ],
+            [
+              "Нева",
+              3
+            ]
+          ]
+        }
+      ],
+      "question": "Выведи название поставщика с максимальным баллом.",
+      "expected": {
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Дон"
+          ]
+        ]
+      },
+      "solution": "SELECT name FROM providers\nORDER BY score DESC LIMIT 1;",
+      "hint": "Отсортируй score по убыванию и верни одну строку.",
+      "explain": "DESC ставит высший балл первым. У «Дона» пять баллов.",
+      "challenge": {
+        "question": "Кто попадёт на первое место рейтинга?\nSELECT name FROM providers\nORDER BY score DESC LIMIT 1;",
+        "options": [
+          "Дон",
+          "Нева",
+          "Ока"
+        ],
+        "correct": 0,
+        "why": "DESC ставит высший балл первым. У «Дона» пять баллов."
+      }
+    },
+    {
+      "id": "s105",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Что увидит клиент при коде err?",
+      "tables": [
+        {
+          "name": "statuses",
+          "columns": [
+            "code",
+            "label"
+          ],
+          "rows": [
+            [
+              "ok",
+              "Принято"
+            ],
+            [
+              "new",
+              "Создано"
+            ],
+            [
+              "err",
+              "Ошибка"
+            ]
+          ]
+        }
+      ],
+      "question": "Выведи подпись статуса с кодом err.",
+      "expected": {
+        "columns": [
+          "label"
+        ],
+        "rows": [
+          [
+            "Ошибка"
+          ]
+        ]
+      },
+      "solution": "SELECT label FROM statuses\nWHERE code = 'err';",
+      "hint": "Отбери строку по code, выведи label.",
+      "explain": "Запрос находит строку по коду err и выводит её подпись.",
+      "challenge": {
+        "question": "Что увидит клиент при коде err?\nSELECT label FROM statuses\nWHERE code = 'err';",
+        "options": [
+          "Создано",
+          "Принято",
+          "Ошибка"
+        ],
+        "correct": 2,
+        "why": "Запрос находит строку по коду err и выводит её подпись."
+      }
+    },
+    {
+      "id": "s106",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Сколько заплатим за чат и диск вместе?",
+      "tables": [
+        {
+          "name": "services",
+          "columns": [
+            "name",
+            "fee"
+          ],
+          "rows": [
+            [
+              "Чат",
+              120
+            ],
+            [
+              "Сайт",
+              500
+            ],
+            [
+              "Диск",
+              80
+            ]
+          ]
+        }
+      ],
+      "question": "Сложи цены услуг «Чат» и «Диск». Назови итог total.",
+      "expected": {
+        "columns": [
+          "total"
+        ],
+        "rows": [
+          [
+            200
+          ]
+        ]
+      },
+      "solution": "SELECT SUM(fee) AS total\nFROM services\nWHERE name IN ('Чат', 'Диск');",
+      "hint": "Перечисли услуги в IN и сложи fee.",
+      "explain": "Сайт за 500 ₽ не входит в список IN. Остаётся 120 + 80.",
+      "challenge": {
+        "question": "Сколько заплатим за чат и диск вместе?\nSELECT SUM(fee) AS total\nFROM services\nWHERE name IN ('Чат', 'Диск');",
+        "options": [
+          "700",
+          "200",
+          "620"
+        ],
+        "correct": 1,
+        "why": "Сайт за 500 ₽ не входит в список IN. Остаётся 120 + 80."
+      }
+    },
+    {
+      "id": "s107",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Какой договор второй по сумме, если начать с крупнейшего?",
+      "tables": [
+        {
+          "name": "contracts",
+          "columns": [
+            "id",
+            "amount"
+          ],
+          "rows": [
+            [
+              81,
+              400
+            ],
+            [
+              82,
+              900
+            ],
+            [
+              83,
+              600
+            ]
+          ]
+        }
+      ],
+      "question": "Верни номер второго по величине договора.",
+      "expected": {
+        "columns": [
+          "id"
+        ],
+        "rows": [
+          [
+            83
+          ]
+        ]
+      },
+      "solution": "SELECT id FROM contracts\nORDER BY amount DESC\nLIMIT 1 OFFSET 1;",
+      "hint": "Пропусти одну строку после сортировки.",
+      "explain": "По сумме порядок такой — 82, 83, 81. OFFSET 1 пропускает лидера.",
+      "challenge": {
+        "question": "Какой договор второй по сумме, если начать с крупнейшего?\nSELECT id FROM contracts\nORDER BY amount DESC\nLIMIT 1 OFFSET 1;",
+        "options": [
+          "83",
+          "82",
+          "81"
+        ],
+        "correct": 0,
+        "why": "По сумме порядок такой — 82, 83, 81. OFFSET 1 пропускает лидера."
+      }
+    },
+    {
+      "id": "s108",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Сколько бонусов у пользователей с именем на «А»?",
+      "tables": [
+        {
+          "name": "users",
+          "columns": [
+            "name",
+            "bonus"
+          ],
+          "rows": [
+            [
+              "Алла",
+              20
+            ],
+            [
+              "Олег",
+              10
+            ],
+            [
+              "Анна",
+              15
+            ]
+          ]
+        }
+      ],
+      "question": "Сложи бонусы пользователей, чьи имена начинаются с заглавной А. Назови итог total.",
+      "expected": {
+        "columns": [
+          "total"
+        ],
+        "rows": [
+          [
+            35
+          ]
+        ]
+      },
+      "solution": "SELECT SUM(bonus) AS total\nFROM users WHERE name LIKE 'А%';",
+      "hint": "Символ % обозначает любое продолжение имени.",
+      "explain": "Алла и Анна подходят под шаблон А%. Складываем 20 и 15.",
+      "challenge": {
+        "question": "Сколько бонусов у пользователей с именем на «А»?\nSELECT SUM(bonus) AS total\nFROM users WHERE name LIKE 'А%';",
+        "options": [
+          "20",
+          "45",
+          "35"
+        ],
+        "correct": 2,
+        "why": "Алла и Анна подходят под шаблон А%. Складываем 20 и 15."
+      }
+    },
+    {
+      "id": "s109",
+      "section": "start",
+      "topic": "SELECT",
+      "level": 1,
+      "title": "Кто доставит за два дня или быстрее? Сначала самый быстрый.",
+      "tables": [
+        {
+          "name": "providers",
+          "columns": [
+            "name",
+            "days"
+          ],
+          "rows": [
+            [
+              "Кит",
+              3
+            ],
+            [
+              "Мир",
+              1
+            ],
+            [
+              "Луч",
+              2
+            ]
+          ]
+        }
+      ],
+      "question": "Покажи имена поставщиков со сроком до двух дней включительно по возрастанию срока.",
+      "expected": {
+        "columns": [
+          "name"
+        ],
+        "rows": [
+          [
+            "Мир"
+          ],
+          [
+            "Луч"
+          ]
+        ]
+      },
+      "solution": "SELECT name FROM providers\nWHERE days <= 2 ORDER BY days;",
+      "hint": "Сравни days с 2 и отсортируй по days.",
+      "explain": "«Мир» доставит за день, «Луч» за два. Оба укладываются в срок.",
+      "challenge": {
+        "question": "Кто доставит за два дня или быстрее? Сначала самый быстрый.\nSELECT name FROM providers\nWHERE days <= 2 ORDER BY days;",
+        "options": [
+          "Луч, Мир",
+          "Мир, Луч",
+          "Мир"
+        ],
+        "correct": 1,
+        "why": "«Мир» доставит за день, «Луч» за два. Оба укладываются в срок."
+      }
     },
     {
       "id": "002",
